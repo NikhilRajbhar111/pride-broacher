@@ -1,0 +1,76 @@
+<!doctype html>
+<!--[if lt IE 7 ]> <html lang="en" class="ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html lang="en" class="ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html lang="en" class="ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html lang="en" class="ie9"> <![endif]-->
+<!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width = 1050, user-scalable = no" />
+<title>Final Brochure — Flipbook</title>
+<script type="text/javascript" src="extras/jquery.min.1.7.js"></script>
+<script type="text/javascript" src="extras/modernizr.2.5.3.min.js"></script>
+</head>
+<body>
+
+<div class="flipbook-viewport">
+	<div class="container">
+		<div class="flipbook" id="flipbook"></div>
+	</div>
+</div>
+
+<div class="controls" aria-label="Book navigation">
+	<button type="button" id="prevBtn" class="btn" title="Previous page" aria-label="Previous page">&#8249;</button>
+	<span id="pageLabel" class="page-label">Page 1 of 13</span>
+	<button type="button" id="nextBtn" class="btn" title="Next page" aria-label="Next page">&#8250;</button>
+</div>
+
+<script type="text/javascript" src="js/book.js"></script>
+<script type="text/javascript">
+
+function loadApp() {
+
+	var flipbook = $('#flipbook');
+
+	if (flipbook.width() === 0 || flipbook.height() === 0) {
+		setTimeout(loadApp, 10);
+		return;
+	}
+
+	buildPages(flipbook);
+
+	var size = fitBook();
+	flipbook.turn({
+		width: size.bookW,
+		height: size.bookH,
+		elevation: 50,
+		gradients: true,
+		autoCenter: true,
+		duration: 600,
+		display: 'double'
+	});
+
+	setupControls(flipbook);
+
+	$(document).bind('keydown', function (e) {
+		if (e.keyCode === 37) { flipbook.turn('previous'); }
+		else if (e.keyCode === 39) { flipbook.turn('next'); }
+		else { return; }
+		e.preventDefault();
+	});
+
+	flipbook.bind('turned', function () { updateControls(flipbook); });
+}
+
+yepnope({
+	test: Modernizr.csstransforms,
+	yep: ['lib/turn.min.js'],
+	nope: ['lib/turn.html4.min.js'],
+	both: ['css/style.css'],
+	complete: loadApp
+});
+
+</script>
+
+</body>
+</html>

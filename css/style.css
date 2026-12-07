@@ -1,0 +1,105 @@
+/* Final Brochure — clean, professional flipbook */
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+	margin: 0;
+	overflow: hidden;
+	background: #101a29;
+	color: #e9eef5;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Book area */
+
+.flipbook-viewport {
+	position: relative;
+	width: 100%;
+	height: calc(100vh - 76px);
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 50% 35%, rgba(36, 63, 96, .55), transparent 65%),
+		#101a29;
+}
+
+.flipbook-viewport .container {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	margin: auto;
+}
+
+.flipbook-viewport .flipbook {
+	position: relative;
+	width: 720px;
+	height: 1018px;
+	left: -360px;
+	top: -509px;
+}
+
+.flipbook-viewport .page {
+	background-color: #fff;
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+}
+
+.flipbook .page {
+	-webkit-box-shadow: 0 0 26px rgba(0, 0, 0, .45);
+	-moz-box-shadow: 0 0 26px rgba(0, 0, 0, .45);
+	box-shadow: 0 0 26px rgba(0, 0, 0, .45);
+}
+
+.flipbook-viewport .page img {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+	margin: 0;
+}
+
+/* Bottom controls */
+
+.controls {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 76px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	background: #0b1420;
+	border-top: 1px solid rgba(255, 255, 255, .09);
+	z-index: 30;
+}
+
+.btn {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, .22);
+	background: transparent;
+	color: #e9eef5;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background .2s, border-color .2s, opacity .2s;
+}
+
+.btn:hover:not(:disabled) {
+	background: rgba(255, 255, 255, .1);
+	border-color: rgba(255, 255, 255, .5);
+}
+
+.btn:disabled { opacity: .25; cursor: default; }
+
+.page-label {
+	min-width: 110px;
+	text-align: center;
+	font-size: 13px;
+	letter-spacing: 1px;
+	color: #cfd8e6;
+}
